@@ -51,7 +51,8 @@ As a group, our overall win rate between `r min(AccaData$Date)` and `r max(AccaD
 
 GroupWins<- AccaData %>% group_by(Date) %>% summarise(Wins = sum(Win), Players = length(Player), Return = ceiling(length(Player)*prod(Odds)))
 
-GroupWins %>% ggplot(aes(x = Date)) + geom_bar(aes(y = Wins, fill = Return), stat = "identity") + geom_text(aes(label=Return, y = Wins),vjust=-0.5, size = 2) + theme_classic() + labs(title = "Weekly tracker", subtitle = "Total estimated Return (£) shown above bar", caption = "bet365 boost odds on accas so the payout shown may be less than actual return on Doug's betslip") + ylim(c(0,12)) + scale_y_continuous(breaks = 0:12) + theme(panel.grid.major.y = element_line(linetype = 2)) #get summary of each acca
+GroupWins %>% ggplot(aes(x = Date)) + geom_bar(aes(y = Wins, fill = log10(Return)), stat = "identity") + theme_classic() + labs(title = "Weekly tracker", subtitle = "The lighter the bar colour, the higher the estimated return", caption = "bet365 boost odds on accas so the payout shown may be less than actual return on the betslip") + ylim(c(0,12)) + scale_y_continuous(breaks = 0:12) + theme(panel.grid.major.y = element_line(linetype = 2), legend.position = "none") #get summary of each acca
+#took label out because it was looking messy + geom_text(aes(label=Return, y = Wins),vjust=-0.5, size = 2)
 
 CloseCalls<- GroupWins %>% filter(Wins == Players-1 | Date == "2026-01-03") %>% mutate(CostinMincePies = ceiling(Return*0.5))
 library(kableExtra)
