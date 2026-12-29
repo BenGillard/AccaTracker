@@ -97,9 +97,14 @@ plotly::ggplotly(TeamsScatter)
 Letdowns<- AccaData %>% group_by(Team) %>% summarise(Wins = sum(Win), Total = n()) %>% mutate(Percent = Wins/Total*100) %>% arrange(-Percent) %>% filter(Total > 2, Wins == 0)
 
 BogeyTeams<- AccaData %>% group_by(Against) %>% summarise(Wins = sum(Win), Total = n()) %>% mutate(Percent = Wins/Total*100) %>% arrange(-Percent) %>% filter(Total > 1, Wins == 0)
+
+#and a quick bit to see who the 100% teams are
+HundyTeams<- AccaData %>% group_by(Team) %>% summarise(Wins = sum(Win), Total = n()) %>% mutate(Percent = Wins/Total*100) %>% arrange(-Wins) %>% filter(Percent == 100)
 ```
 
-Are we a curse on teams or are they a curse on us?! We've never won a bet (number of bets in brackets) on `r paste(paste(Letdowns$Team), paste0("(", Letdowns$Total, ")"), sep = ", ")`. Likewise, we've lost 100% of bets (number of bets in brackets) placed *against* `r paste(paste(BogeyTeams$Against), paste0("(", BogeyTeams$Total, ")"), sep = ", ")`
+Are we a curse on teams or are they a curse on us?! We've never won a bet (number of bets in brackets) on `r paste(paste(Letdowns$Team), paste0("(", Letdowns$Total, ")"), sep = ", ")`. Likewise, we've lost 100% of bets (number of bets in brackets) placed *against* `r paste(paste(BogeyTeams$Against), paste0("(", BogeyTeams$Total, ")"), sep = ", ")`.
+
+Our current darlings are the mighty `r paste(HundyTeams[1,1])` with a 100% record in `r paste(HundyTeams[1,2])` picks.
 
 # Individual Stats
 
